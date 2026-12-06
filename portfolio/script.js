@@ -41,7 +41,6 @@ function initBackgroundVideo() {
       bgPlayer = new Vimeo.Player(bgIframe);
       bgPlayer.play().catch((e) => console.log("Initial play failed:", e));
       bgPlayer.on("pause", () => {
-        console.log("Background paused, resuming...");
         bgPlayer.play();
       });
       setInterval(() => {
@@ -50,7 +49,6 @@ function initBackgroundVideo() {
             .getPaused()
             .then((paused) => {
               if (paused) {
-                console.log("Background paused (interval check), resuming...");
                 bgPlayer.play();
               }
             })
@@ -112,7 +110,6 @@ function initCharacterCycling() {
   const characterIframe = document.getElementById("characterVideo");
   if (!characterIframe) return;
 
-  // Updated video order: new video first, then original first, then original second
   const videoIds = ["1198912252", "1188774130", "1188774148"];
   let currentIndex = 0;
   let characterPlayer = null;
@@ -204,61 +201,4 @@ cards.forEach((card) => {
       cur.style.backgroundColor = "rgba(255,255,255,0.15)";
     }
   });
-});
-
-console.log(
-  "Portfolio ready — background never pauses, preloader 7.5s, project videos play on hover, Character Concept cycles with buttons.",
-);
-// Background video – never pause
-function initBackgroundVideo() {
-  const bgIframe = document.getElementById("mainBgVideo");
-  if (!bgIframe) return;
-  bgIframe.addEventListener("load", () => {
-    try {
-      const bgPlayer = new Vimeo.Player(bgIframe);
-      bgPlayer.play().catch((e) => console.log("bg play:", e));
-      bgPlayer.on("pause", () => bgPlayer.play());
-      setInterval(() => {
-        if (bgPlayer) {
-          bgPlayer
-            .getPaused()
-            .then((paused) => {
-              if (paused) bgPlayer.play();
-            })
-            .catch(() => {});
-        }
-      }, 2000);
-    } catch (e) {}
-  });
-}
-
-// Tilt effect for project title (uses same h1 styling as main page)
-function initTiltEffect() {
-  const title = document.getElementById("dynamicTitle");
-  if (!title) return;
-  document.addEventListener("mousemove", (e) => {
-    const xAxis = (window.innerWidth / 2 - e.pageX) / 45;
-    const yAxis = (window.innerHeight / 2 - e.pageY) / 45;
-    title.style.transform = `perspective(600px) rotateY(${xAxis}deg) rotateX(${yAxis * 0.3}deg)`;
-  });
-  document.body.addEventListener("mouseleave", () => {
-    title.style.transform = "perspective(600px) rotateY(0deg) rotateX(0deg)";
-  });
-}
-
-// Smooth scroll to top
-function initSmoothTop() {
-  const topLink = document.querySelector(".top2");
-  if (topLink) {
-    topLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  initBackgroundVideo();
-  initTiltEffect();
-  initSmoothTop();
 });

@@ -1,4 +1,3 @@
-/* RESET & BASE */
 * {
   margin: 0;
   padding: 0;
@@ -15,7 +14,6 @@ body {
   min-height: 100vh;
 }
 
-/* VIMEO FULLSCREEN BACKGROUND */
 #VideoBG {
   position: fixed;
   top: 0;
@@ -39,7 +37,6 @@ body {
   object-fit: cover;
 }
 
-/* PRELOADER */
 #preloader {
   position: fixed;
   top: 0;
@@ -72,7 +69,6 @@ body {
   pointer-events: none;
 }
 
-/* TYPOGRAPHY & HEADER */
 h1 {
   padding-top: 22rem;
   padding-bottom: 5rem;
@@ -87,7 +83,6 @@ h1 {
   will-change: transform;
 }
 
-/* DECORATIVE LETTERS */
 .M {
   position: fixed;
   left: 0;
@@ -137,7 +132,6 @@ h1 {
   pointer-events: none;
 }
 
-/* CONTAINER 20% SIDE SPACING */
 .container {
   max-width: 1400px;
   margin: 2rem auto 6rem auto;
@@ -190,7 +184,6 @@ h1 {
   gap: 6rem;
 }
 
-/* PROJECT CARD – ROUNDED CORNERS, ANIMATED BORDER */
 .project-card {
   position: relative;
   background: rgba(20, 25, 28, 0.7);
@@ -271,8 +264,13 @@ h1 {
   border: 0;
   pointer-events: auto;
 }
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-/* CHARACTER CONCEPT BUTTONS – PERFECTLY VERTICALLY CENTERED */
 .char-prev,
 .char-next {
   position: absolute;
@@ -283,7 +281,7 @@ h1 {
   border: 1px solid rgba(255, 255, 255, 0.3);
   color: white;
   font-size: 2rem;
-  font-family: monospace; /* ensures perfect vertical alignment of arrows */
+  font-family: monospace;
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -373,9 +371,22 @@ h1 {
 .bio-section {
   max-width: 1000px;
   margin: 6rem auto 4rem auto;
-  text-align: right;
-  padding: 0 1rem;
+  padding: 3rem 2rem;
+  background: rgba(20, 25, 28, 0.7);
+  backdrop-filter: blur(16px);
+  border-radius: 24px;
+  transition:
+    transform 0.3s,
+    background 0.3s,
+    box-shadow 0.3s;
+  text-align: left;
 }
+.bio-section:hover {
+  background: rgba(30, 36, 40, 0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
 .bio-heading {
   font-size: 2rem;
   font-weight: 600;
@@ -394,7 +405,7 @@ h1 {
 .bio-text {
   font-size: 1rem;
   line-height: 1.6;
-  color: #e0e0e0;
+  color: #f0f0f0;
   margin-bottom: 1.5rem;
   padding-top: 0;
   max-width: none;
@@ -483,7 +494,6 @@ canvas {
   z-index: 9998;
 }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
   h1 {
     padding-top: 15rem;
@@ -545,56 +555,6 @@ canvas {
     font-size: 1.3rem;
   }
 }
-/* BIO SECTION – now has the same background as project cards */
-.bio-section {
-  max-width: 1000px;
-  margin: 6rem auto 4rem auto;
-  padding: 3rem 2rem; /* same padding as project cards */
-  background: rgba(20, 25, 28, 0.7);
-  backdrop-filter: blur(16px);
-  border-radius: 24px; /* rounded corners like projects */
-  transition:
-    transform 0.3s,
-    background 0.3s,
-    box-shadow 0.3s;
-  text-align: left;
-}
-/* Optional subtle hover effect (like project cards) */
-.bio-section:hover {
-  background: rgba(30, 36, 40, 0.8);
-  transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
-}
-
-.bio-heading {
-  font-size: 2rem;
-  font-weight: 600;
-  font-family: "Radio Canada", sans-serif;
-  letter-spacing: -0.02em;
-  margin-bottom: 2rem;
-  text-transform: uppercase;
-  background: linear-gradient(135deg, #fff, #ccc);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  display: inline-block;
-  transition: transform 0.1s ease-out;
-  will-change: transform;
-}
-.bio-text {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #f0f0f0; /* lighter for better contrast */
-  margin-bottom: 1.5rem;
-  padding-top: 0;
-  max-width: none;
-}
-.bio-text:last-child {
-  margin-bottom: 0;
-}
-/* case-study.css – ONLY layout/spacing for the explore page */
-/* Does NOT contain any font-size, font-family, or font-weight declarations */
-/* All text styling comes from your original styles.css */
 
 .case-study-container {
   max-width: 1280px;
@@ -630,7 +590,7 @@ canvas {
   letter-spacing: 3px;
   margin-bottom: 0.75rem;
 }
-.project-title {
+.project-hero .project-title {
   margin: 0.5rem 0 1rem;
 }
 .project-meta {
@@ -737,29 +697,29 @@ canvas {
   border: 0.5px solid rgba(255, 255, 255, 0.2);
 }
 
-.portfolio-footer {
+.case-study-container .portfolio-footer {
   margin-top: 5rem;
   padding-top: 2rem;
   text-align: center;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
-.footer-links {
+.case-study-container .footer-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
   margin-bottom: 1rem;
 }
-.footer-separator {
+.case-study-container .footer-separator {
   margin: 0 0.25rem;
 }
-.footer-email,
-.footer-linkedin {
+.case-study-container .footer-email,
+.case-study-container .footer-linkedin {
   text-decoration: none;
   transition: 0.2s;
 }
-.footer-email:hover,
-.footer-linkedin:hover {
+.case-study-container .footer-email:hover,
+.case-study-container .footer-linkedin:hover {
   text-decoration: underline;
 }
 
@@ -775,7 +735,6 @@ canvas {
   }
 }
 
-/* Prevent back link from turning blue after click */
 .back-link,
 .back-link:visited {
   color: #ddd;
